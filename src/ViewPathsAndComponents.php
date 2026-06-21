@@ -13,18 +13,15 @@ class ViewPathsAndComponents
     public function boot(): void
     {
         // --- Load Views ---
-        $quickTouchViewsPath     = WEBKERNEL_PATH . '/Base/QuickTouch';
         $webkernelViewsPath      = webkernel_package('codebase', 'includes/resources/views');
         $webkernelComponentsPath = webkernel_package('codebase', 'includes/resources/views/components');
-        $svgExportPath           = WEBKERNEL_UPPERPATH . '/resources/export-svg';
 
         app('view')->addNamespace('webkernel', $webkernelViewsPath);
-        app('view')->addNamespace('webkernel-quick-touch', $quickTouchViewsPath);
 
         // --- Blade Components Namespace ---
-        Blade::componentNamespace('Webkernel\\View\\Components', 'webkernel');
+        // (no Webkernel\View\Components classes yet; keep for forward compat)
+        // Blade::componentNamespace('Webkernel\\View\\Components', 'webkernel');
         Blade::anonymousComponentPath($webkernelComponentsPath, 'webkernel');
-
 
         // --- Global fallback: try "prefix::name.index" if view doesn't exist ---
         View::composer('*', function ($view): void {
@@ -38,15 +35,14 @@ class ViewPathsAndComponents
         });
 
         // --- Custom View Finder ---
-        $this->app->bind('view.finder', fn(array $app): \Webkernel\Providers\IndexAwareViewFinder => new IndexAwareViewFinder(
+        $this->app->bind('view.finder', fn($app): \Webkernel\Providers\IndexAwareViewFinder => new IndexAwareViewFinder(
             $app['files'],
             $app['config']['view.paths']
         ));
 
-        // --- Blaze Optimization ---
-        if ($this->app->bound('blaze')) {
+        // --- Blaze Optimization (only for existing component paths) ---
+        if ($this->app->bound('blaze') && is_dir($webkernelComponentsPath)) {
             Blaze::optimize()
-                ->in($svgExportPath, compile: true, memo: false, fold: false)
                 ->in($webkernelComponentsPath, compile: true, memo: false, fold: false);
         }
 

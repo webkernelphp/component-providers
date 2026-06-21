@@ -27,6 +27,7 @@
         "pestphp/pest-plugin-livewire": "^3.0|^4.0"
     },
     "autoload": {
+        "classmap": [],
         "psr-4": {
             "Webkernel\\Providers\\": "src/"
         }

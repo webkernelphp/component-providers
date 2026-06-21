@@ -9,7 +9,7 @@ use Filament\View\PanelsIconAlias;
 use Filament\View\PanelsRenderHook;
 use Filament\View\PanelsRenderHook as Hook;
 use Webkernel\View\RenderHooks;
-use Webkernel\Base\QuickTouch\QuickTouch;
+//use Webkernel\Base\QuickTouch\QuickTouch;
 
 /**
  * Manages render hooks for Filament panels including layout CSS, auth pages,
@@ -28,10 +28,10 @@ class FilamentRenderHooks
         $this->registerAuthFormHooks();
 
         // --- Add a banner to the top of the page for priviledged users. -----
-        $this->registerPrivilegesUsersBanners();
+      //  $this->registerPrivilegesUsersBanners();
 
         // --- Boot QuickTouch component (render-hook + view data) ------------
-        QuickTouch::bootQuickTouch();
+       // QuickTouch::bootQuickTouch();
     }
 
     /**
@@ -119,10 +119,10 @@ class FilamentRenderHooks
                 $bgDark  = (string) FilamentView::renderHook(RenderHooks::AUTH_BG_DARK);
 
                 if (trim($bgLight) === '') {
-                    $bgLight = webkernelBrandingUrl('webkernel-bg-login-light');
+                    $bgLight = webkernel_branding_url('webkernel-bg-login-light');
                 }
                 if (trim($bgDark) === '') {
-                    $bgDark = webkernelBrandingUrl('webkernel-bg-login-dark');
+                    $bgDark = webkernel_branding_url('webkernel-bg-login-dark');
                 }
 
                 return view('webkernel::panels.auth.css', [
