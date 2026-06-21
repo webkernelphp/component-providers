@@ -12,14 +12,10 @@ class ViewPathsAndComponents
 
     public function boot(): void
     {
-        // Use prependNamespace instead of replace to ensure we don't break
-        // Laravel's internal fallbacks if your custom folder is missing a specific file.
-        View::prependNamespace('errors', [WEBKERNEL_ERRORS_PAGES_PATH]);
-
         // --- Load Views ---
         $quickTouchViewsPath     = WEBKERNEL_PATH . '/Base/QuickTouch';
-        $webkernelViewsPath      = WEBKERNEL_UPPERPATH . '/resources/views';
-        $webkernelComponentsPath = $webkernelViewsPath . '/components';
+        $webkernelViewsPath      = webkernel_package('codebase', 'includes/resources/views');
+        $webkernelComponentsPath = webkernel_package('codebase', 'includes/resources/views/components');
         $svgExportPath           = WEBKERNEL_UPPERPATH . '/resources/export-svg';
 
         app('view')->addNamespace('webkernel', $webkernelViewsPath);
@@ -27,6 +23,8 @@ class ViewPathsAndComponents
 
         // --- Blade Components Namespace ---
         Blade::componentNamespace('Webkernel\\View\\Components', 'webkernel');
+        Blade::anonymousComponentPath($webkernelComponentsPath, 'webkernel');
+
 
         // --- Global fallback: try "prefix::name.index" if view doesn't exist ---
         View::composer('*', function ($view): void {
