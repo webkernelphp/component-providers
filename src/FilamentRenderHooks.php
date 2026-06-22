@@ -28,7 +28,7 @@ class FilamentRenderHooks
         $this->registerAuthFormHooks();
 
         // --- Add a banner to the top of the page for priviledged users. -----
-      //  $this->registerPrivilegesUsersBanners();
+        $this->registerPrivilegesUsersBanners();
 
         // --- Boot QuickTouch component (render-hook + view data) ------------
        // QuickTouch::bootQuickTouch();
@@ -43,14 +43,14 @@ class FilamentRenderHooks
         FilamentView::registerRenderHook(
             PanelsRenderHook::TOPBAR_BEFORE,
             function (): string {
-                $users   = webkernel()->users();
-                $current = $users->current();
+                $users   = filament()->auth()->user();
+                $current = $users;
 
                 if ($current === null) {
                     return '';
                 }
                 $callouts = [];
-                if (!$users->hasOwner()) {
+                if (!$users->isAppOwner()) {
                     $callouts[] = [
                         'id'           => 'wkt-no-owner',
                         'type'         => 'danger',
@@ -60,7 +60,7 @@ class FilamentRenderHooks
                         'action_url'   => url('filament.admin.pages.settings'),
                         'closeable'    => false,
                         'rounded'      => false,
-                        'logo_url'     => webkernelBrandingUrl('webkernel-favicon'),
+                        'logo_url'     => webkernel_branding_url('webkernel-favicon'),
                     ];
                 }
 
